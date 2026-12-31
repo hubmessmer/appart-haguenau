@@ -1,0 +1,16 @@
+.dp{margin:0 0 20px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #ddd;font:15px/1.5 'Helvetica Neue',Arial,sans-serif;color:#1a1a1a;scroll-margin-top:60px}
+.dp summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;min-height:48px;padding:10px 0;cursor:pointer;list-style:none}.dp summary::-webkit-details-marker{display:none}
+.dp summary:focus-visible{outline:3px solid #2d6a4f;outline-offset:2px;border-radius:6px}
+.dp-v{color:#2d6a4f;font-weight:700;white-space:nowrap}.dp-v:after{content:' ▾'}.dp details[open] .dp-v:after{content:' ▴'}
+.dp details[open]{padding-bottom:20px}.dp details[open] summary{margin-bottom:10px;border-bottom:1px solid #eee}
+.dp-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dp-bar button{width:44px;height:44px;border-radius:50%;border:1px solid #2d6a4f;background:#fff;color:#2d6a4f;font-size:24px;line-height:1;cursor:pointer}.dp-bar button:disabled{opacity:.3;cursor:default}
+.dp-bar button:focus-visible{outline:3px solid #2d6a4f;outline-offset:2px}
+.dp-k{display:flex;align-items:center;font-size:14px}.dp-k em{width:16px;height:16px;border-radius:4px;margin:0 7px 0 16px}
+.dp .l{background:#cfeadb;color:#123f2a}.dp .o{background:#e3e1dc;color:#6a6a6a}.dp-g .o{text-decoration:line-through}.dp-g .l{font-weight:700}.dp-g .p{color:#b5b5b5}
+.dp-ms{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:26px}.dp-m>b{display:block;text-align:center;margin-bottom:8px;text-transform:capitalize}
+.dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dp-g i{font:12px 'Helvetica Neue',Arial,sans-serif;color:#5a5a5a;padding-bottom:4px}
+.dp-g span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:14px}
+.dp-g u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dp-f{margin:16px 0 0;font-size:13px;color:#5a5a5a}
+@media(max-width:640px){.dp{padding:0 14px}.dp-ms{grid-template-columns:1fr}.dp-m+.dp-m{display:none}}

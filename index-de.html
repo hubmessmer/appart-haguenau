@@ -1229,6 +1229,7 @@ body{overflow-x:clip}
 
   <!-- CTA -->
   <section id="reserver" style="border-bottom: none; padding-bottom: 0;">
+    <link rel="stylesheet" href="dispo.css"><div class="dp" id="disponibilites" hidden></div>
     <div class="cta-section">
       <h3>Wohnung buchen</h3>
       <p>Sichere Online-Buchung über Airbnb: dort finden Sie auch Kalender, Preise und die Nachrichtenfunktion, um mich zu kontaktieren.</p>
@@ -1325,5 +1326,6 @@ document.querySelectorAll('.dest').forEach(function(d){d.addEventListener('click
 <script>
 document.querySelectorAll('.equip-item.has-img').forEach(function(e){e.addEventListener('click',function(){var w=e.classList.contains('on');document.querySelectorAll('.equip-item.on').forEach(function(x){x.classList.remove('on')});if(!w)e.classList.add('on');});});
 </script>
+<script src="dispo.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+name: Disponibilités
+on:
+  schedule:
+    - cron: '23 3,7,10,13,16,20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: dispo
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire le calendrier
+        env:
+          ICAL_URL: ${{ secrets.ICAL_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$ICAL_URL" || { echo "Secret ICAL_URL manquant"; exit 1; }
+          curl -fsSL --retry 3 --max-time 40 "$ICAL_URL" -o /tmp/cal.ics
+          python3 .github/scripts/dispo.py < /tmp/cal.ics > /tmp/dispo.json
+      - name: Enregistrer sur la branche dispo
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Une seule version conservée : pas d'historique public des anciennes dates
+          if git fetch -q --depth 1 origin dispo && git show FETCH_HEAD:dispo.json | cmp -s - /tmp/dispo.json; then echo "Aucun changement"; exit 0; fi
+          git checkout -q --orphan dispo-neuf
+          git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/dispo.json dispo.json
+          git add dispo.json
+          git commit -qm "Disponibilités"
+          git push -qf origin dispo-neuf:dispo
